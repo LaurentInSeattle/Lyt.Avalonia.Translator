@@ -30,20 +30,21 @@ public sealed class Language(
         {  "pl-PL" , new Language( "pl-PL", "pl", "Polish", "Polski", "Poland") },
         {  "pt-PT" , new Language( "pt-PT", "pt-PT", "Portuguese", "Português", "Portugal", "Brazil") },
         {  "ro-RO" , new Language( "ro-RO", "ro", "Romanian", "Românesc", "Romania", "Moldova") },
-        {  "hy-AM" , new Language( "hy-AM", "hy-AM", "Armenian", "Հայերէն", "Armenia") },
         {  "cs-CS" , new Language( "cs-CS", "cs-CS", "Czech", "Čeština", "Czech") },
-        {  "zh-CN" , new Language( "zh-CN", "zh-CN", "Chinese (Simplified)", "簡體 中文", "China") },
-        {  "zh-TW" , new Language( "zh-TW", "zh-TW", "Chinese (Traditional)", "繁體 中文", "Taiwan") },
+        {  "zh-CN" , new Language( "zh-CN", "zh-Hans", "Chinese (Simplified)", "簡體 中文", "China") },
+        {  "zh-TW" , new Language( "zh-TW", "zh-Hant", "Chinese (Traditional)", "繁體 中文", "Taiwan") },
         {  "hi-IN" , new Language( "hi-IN", "hi", "Hindi", "हिन्दी", "India") },
         {  "bn-BD" , new Language( "bn-BD", "bn", "Bengali", "বাঙ্গালী", "Bangladesh") },
-
-        // To Verify 
         {  "hu-HU" , new Language( "hu-HU", "hu", "Hungarian", "Magyar", "Hungary") },
         {  "ko-KO" , new Language( "ko-KO", "ko", "Korean", "한국인 - 조선어", "South_Korea", "North_Korea") },
         {  "th-TH" , new Language( "th-TH", "th", "Thai", "ภาษาไทย", "Thailand") },
+        {  "vi-VI" , new Language( "vi-VI", "vi", "Vietnamese", "Việt Nam", "Vietnam") },
 
         // TODO: Add more definitions here and provide flags 
         // For flags, see: https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+
+        // Not supported by Libre 
+        {  "hy-AM" , new Language( "hy-AM", "hy-AM", "Armenian", "Հայերէն", "Armenia") },
     };
 
     public string CultureKey { get; private set; } = cultureKey;
