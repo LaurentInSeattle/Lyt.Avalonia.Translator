@@ -41,7 +41,7 @@ public sealed partial class TranslatorModel : ModelBase
     };
 
     [JsonIgnore]
-    public ProviderKey ActiveProvider { get; set; } = ProviderKey.Google;
+    public ProviderKey ActiveProvider { get; set; } = ProviderKey.LibreTranslate;
 
     #endregion Not serialized - No model changed event
 

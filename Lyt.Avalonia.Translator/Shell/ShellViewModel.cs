@@ -261,7 +261,7 @@ public sealed partial class ShellViewModel :
 
     private void Activate<TViewModel, TControl>(bool isFirstActivation, object? activationParameters)
         where TViewModel : ViewModel<TControl>
-        where TControl : Control, IView, new()
+        where TControl : UserControl, IView, new()
     {
         if (this.View is null)
         {

@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197
+# Visual Studio Version 18
+VisualStudioVersion = 18.9.12112.369 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 	ProjectSection(SolutionItems) = preProject
@@ -49,7 +49,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lyt.Translator.Service", ".
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lyt.Utilities", "..\Lyt.Framework\Lyt.Utilities\Lyt.Utilities.csproj", "{BC6D8381-2225-FC48-9C07-EE5C4FCADF7E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lyt.Mvvm", "..\Lyt.Framework\Lyt.Mvvm\Lyt.Mvvm.csproj", "{66333785-F79B-0142-0808-D9E0F442C5F6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lyt.FileSystem", "..\Lyt.Framework\Lyt.FileSystem\Lyt.FileSystem.csproj", "{000352DE-B557-EED7-0FDB-6138973E50C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lyt.Collections", "..\Lyt.Framework\Lyt.Collections\Lyt.Collections.csproj", "{AF3C38E8-78FA-9191-A5B5-99B6F017E293}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lyt.Resources", "..\Lyt.Framework\Lyt.Resources\Lyt.Resources.csproj", "{4275DDD1-5AF3-6EDA-2009-53039DAD8DC5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -113,10 +117,18 @@ Global
 		{BC6D8381-2225-FC48-9C07-EE5C4FCADF7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BC6D8381-2225-FC48-9C07-EE5C4FCADF7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BC6D8381-2225-FC48-9C07-EE5C4FCADF7E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{66333785-F79B-0142-0808-D9E0F442C5F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{66333785-F79B-0142-0808-D9E0F442C5F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{66333785-F79B-0142-0808-D9E0F442C5F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{66333785-F79B-0142-0808-D9E0F442C5F6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{000352DE-B557-EED7-0FDB-6138973E50C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{000352DE-B557-EED7-0FDB-6138973E50C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{000352DE-B557-EED7-0FDB-6138973E50C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{000352DE-B557-EED7-0FDB-6138973E50C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF3C38E8-78FA-9191-A5B5-99B6F017E293}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF3C38E8-78FA-9191-A5B5-99B6F017E293}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF3C38E8-78FA-9191-A5B5-99B6F017E293}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF3C38E8-78FA-9191-A5B5-99B6F017E293}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4275DDD1-5AF3-6EDA-2009-53039DAD8DC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4275DDD1-5AF3-6EDA-2009-53039DAD8DC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4275DDD1-5AF3-6EDA-2009-53039DAD8DC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4275DDD1-5AF3-6EDA-2009-53039DAD8DC5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -132,7 +144,9 @@ Global
 		{40435D35-02F4-B617-93A1-0AD906FD6A75} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
 		{787B2A17-12AB-9E30-99F6-5DF18EB6DA99} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
 		{BC6D8381-2225-FC48-9C07-EE5C4FCADF7E} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
-		{66333785-F79B-0142-0808-D9E0F442C5F6} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
+		{000352DE-B557-EED7-0FDB-6138973E50C6} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
+		{AF3C38E8-78FA-9191-A5B5-99B6F017E293} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
+		{4275DDD1-5AF3-6EDA-2009-53039DAD8DC5} = {865CD665-0615-4BB1-B1D2-375E263EF3B7}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9E157FA9-8A82-43D6-A048-7E82D2534F3F}

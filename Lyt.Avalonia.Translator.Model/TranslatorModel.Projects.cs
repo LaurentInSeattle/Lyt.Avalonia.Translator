@@ -263,14 +263,18 @@ public sealed partial class TranslatorModel : ModelBase
                 // bool success = true;
                 // string translatedText = "Yolo - " + targetKey;
 
+                if (this.ActiveProvider == ProviderKey.Google)
+                {
+                    // Throttle to avoid overwhelming the service 
+                    await Task.Delay(555);
+                }
+
                 var result =
                     await this.translatorService.Translate(
                         this.ActiveProvider, sourceText, sourceLanguageKey, targetLanguageKey);
                 bool success = result.Item1;
                 string translatedText = result.Item2;
 
-                // Throttle to avoid overwhelming the service 
-                await Task.Delay(555);
 
                 if (success)
                 {
