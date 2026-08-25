@@ -2,6 +2,14 @@
 
 using static FileManagerModel;
 
+
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(TranslatorModel))]
+[JsonSerializable(typeof(Project))]
+public partial class AppJsonContext : JsonSerializerContext
+{
+}
+
 public sealed partial class TranslatorModel : ModelBase
 {
     public const string DefaultLanguage = "it-IT";
@@ -87,10 +95,10 @@ public sealed partial class TranslatorModel : ModelBase
         {
             if (!this.fileManager.Exists(this.modelFileId))
             {
-                this.fileManager.Save(this.modelFileId, TranslatorModel.DefaultData);
+                this.fileManager.Save(this.modelFileId, TranslatorModel.DefaultData, AppJsonContext.Default.TranslatorModel);
             }
 
-            TranslatorModel model = this.fileManager.Load<TranslatorModel>(this.modelFileId);
+            TranslatorModel model = this.fileManager.Load<TranslatorModel>(this.modelFileId, AppJsonContext.Default.TranslatorModel);
 
             // Copy all properties with attribute [JsonRequired]
             base.CopyJSonRequiredProperties<TranslatorModel>(model);
@@ -125,7 +133,7 @@ public sealed partial class TranslatorModel : ModelBase
             }
 #endif // DEBUG 
 
-            this.fileManager.Save(this.modelFileId, this);
+            this.fileManager.Save(this.modelFileId, this, AppJsonContext.Default.TranslatorModel);
 
 #if DEBUG 
             try

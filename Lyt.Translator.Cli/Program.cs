@@ -1,6 +1,8 @@
-﻿// #define LYT_ONLY_DEBUG
+﻿#define LYT_ONLY_DEBUG
 
 namespace Lyt.Translator.Cli;
+
+using Lyt.Translator.Service.Google;
 
 internal class Program
 {
@@ -21,7 +23,7 @@ internal class Program
 #if LYT_ONLY_DEBUG
             string[] debugArgs = 
                 [
-                    @"C:\Users\Laurent\source\repos\Lyt.Avalonia.Translator\AstroPicLanguages.json"
+                    @"C:\Users\Laurent\source\repos\Lyt.PhotoPostPro\Tools\PppLanguages.json"
                 ];
             await translator.RunAsync(debugArgs);
 #else
@@ -36,3 +38,12 @@ internal class Program
         }
     }
 }
+
+/*
+  
+    "FolderPath": "..\\Lyt.PhotoPostPro\\Assets\\Languages",
+
+   "FolderPath": "C:\\Users\\Laurent\\source\\repos\\Lyt.PhotoPostPro\\Lyt.PhotoPostPro\\Assets\\Languages",
+C:\Users\Laurent\source\repos\Lyt.PhotoPostPro\Tools
+
+*/

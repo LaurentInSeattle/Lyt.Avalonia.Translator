@@ -3,6 +3,16 @@ namespace Lyt.Translator.Cli;
 
 using CommunityToolkit.Mvvm.Messaging;
 
+using System.Text.Json.Serialization;
+
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(TranslatorModel))]
+[JsonSerializable(typeof(Project))]
+public partial class AppJsonContext : JsonSerializerContext
+{
+}
+
+
 internal sealed class Translator() : ConsoleBase(
     Organization,
     Application,
@@ -76,7 +86,7 @@ internal sealed class Translator() : ConsoleBase(
             Print("Loading: " + path);
             string serialized = File.ReadAllText(path);
             var fileManager = GetRequiredService<FileManagerModel>();
-            var deserialized = fileManager.Deserialize<Project>(serialized);
+            var deserialized = fileManager.Deserialize<Project>(serialized, AppJsonContext.Default.Project);
             if (deserialized is Project project)
             {
                 await this.RunProjectAsync(project);

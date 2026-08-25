@@ -1,5 +1,6 @@
 ﻿namespace Lyt.Avalonia.Translator.Model.DataObjects;
 
+[JsonConverter(typeof(JsonStringEnumConverter<ResourceFormat>))]
 public enum ResourceFormat
 {
     Unknown = 0, 
