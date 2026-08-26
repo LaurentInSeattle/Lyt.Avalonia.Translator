@@ -1,4 +1,4 @@
-﻿//#define LYT_ONLY_DEBUG
+﻿// #define LYT_ONLY_DEBUG
 
 namespace Lyt.Translator.Cli;
 
