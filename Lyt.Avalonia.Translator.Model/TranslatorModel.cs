@@ -33,9 +33,11 @@ public sealed partial class TranslatorModel : ModelBase
     private readonly FileId modelFileId;
 
     private readonly Dictionary<string, Dictionary<string, string>> targetDictionaries;
+    private readonly Dictionary<string, Dictionary<string, string>> verifiedTargetDictionaries;
     private readonly Dictionary<string, Dictionary<string, string>> needTranslationDictionaries;
     private readonly Dictionary<string, int> missingEntries;
     private Dictionary<string, string> sourceDictionary;
+
     private bool isReadyToRun;
     private bool abortRequested;
 
@@ -64,6 +66,7 @@ public sealed partial class TranslatorModel : ModelBase
 
         this.sourceDictionary = [];
         this.targetDictionaries = [];
+        this.verifiedTargetDictionaries = [];
         this.needTranslationDictionaries = [];
         this.missingEntries = [];
     }

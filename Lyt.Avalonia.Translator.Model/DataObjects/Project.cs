@@ -20,6 +20,9 @@ public sealed class Project
     [JsonRequired]
     public required string SourceFile { get; set; } = string.Empty;
 
+    // NOT [JsonRequired] for compatibility
+    public required string VerifiedTargetFileFormat { get; set; } = string.Empty;
+
     [JsonRequired]
     public required string TargetFileFormat { get; set; } = string.Empty;
 
@@ -43,6 +46,9 @@ public sealed class Project
 
     public string TargetFilePath(string cultureKey)
         => Path.Combine(this.FolderPath, string.Format(this.TargetFileFormat, cultureKey));
+
+    public string VerifiedTargetFilePath(string cultureKey)
+        => Path.Combine(this.FolderPath, string.Format(this.VerifiedTargetFileFormat, cultureKey));
     
     public bool Validate(out string errorMessageKey)
     {

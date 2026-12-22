@@ -200,13 +200,12 @@ public sealed partial class TranslatorModel : ModelBase
 
         this.abortRequested = false;
 
-        // Loop through target languages 
+        // Begin source language 
         Language sourceLanguage = DataObjects.Language.Languages[currentProject.SourceLanguageCultureKey];
         string sourceLanguageKey = sourceLanguage.LanguageKey;
-
-        // Begin source language 
         new BeginSourceLanguageMessage(sourceLanguageKey, sourceLanguage.EnglishName, sourceLanguage.LocalName).Publish();
 
+        // Loop through target languages 
         foreach (string cultureKey in currentProject.TargetLanguagesCultureKeys)
         {
             if (this.abortRequested)
@@ -218,7 +217,6 @@ public sealed partial class TranslatorModel : ModelBase
 
             // Loop through missing target language strings 
             Language targetLanguage = DataObjects.Language.Languages[cultureKey];
-
             string targetLanguageKey = targetLanguage.LanguageKey;
             var missingTranslations = this.needTranslationDictionaries[cultureKey];
 
@@ -330,6 +328,7 @@ public sealed partial class TranslatorModel : ModelBase
     {
         errorMessage = string.Empty;
         ResourceFormat resourceFormat = currentProject.Format;
+
         string sourcePath = currentProject.SourceFilePath();
         if (!File.Exists(sourcePath))
         {
@@ -347,6 +346,7 @@ public sealed partial class TranslatorModel : ModelBase
 
         this.sourceDictionary = sourceResult.Item2;
         this.targetDictionaries.Clear();
+        this.verifiedTargetDictionaries.Clear();
 
         // Loop through target languages 
         // Check whether of not we have existing translations, if we do load them 
@@ -369,6 +369,23 @@ public sealed partial class TranslatorModel : ModelBase
             }
 
             this.targetDictionaries.Add(cultureKey, targetDictionary);
+
+            string verifiedTargetPath = currentProject.VerifiedTargetFilePath(cultureKey);
+            Dictionary<string, string> verifiedTargetDictionary = [];
+            if (File.Exists(verifiedTargetPath))
+            {
+                var verifiedTargetResult = TranslatorModel.ParseResourceFile(resourceFormat, verifiedTargetPath);
+                if (verifiedTargetResult.Item1)
+                {
+                    verifiedTargetDictionary = verifiedTargetResult.Item2;
+                }
+            }
+            else
+            {
+                // This is fine: Add an empty dictionary 
+            }
+
+            this.verifiedTargetDictionaries.Add(cultureKey, verifiedTargetDictionary);
         }
 
         return true;
@@ -392,19 +409,42 @@ public sealed partial class TranslatorModel : ModelBase
             // Loop through target languages 
             foreach (string cultureKey in currentProject.TargetLanguagesCultureKeys)
             {
-                var dictionary = this.targetDictionaries[cultureKey];
+                bool translationExists = false;
                 var needed = this.needTranslationDictionaries[cultureKey];
-                if (dictionary.TryGetValue(languageKey, out string? value))
+
+                // Lookup base target 
+                var baseDictionary = this.targetDictionaries[cultureKey];
+                if (baseDictionary.TryGetValue(languageKey, out string? value))
                 {
                     if (string.IsNullOrWhiteSpace(value))
                     {
-                        // Empty translation: Add key and empty string
-                        needed.Add(languageKey, string.Empty);
+                        // Empty translation: Will Add key and empty string Later
+                        continue; 
                     }
 
                     // We have a translation: dont change it
+                    translationExists = true;
                 }
-                else
+
+                if (!translationExists)
+                {
+                    // Not found yet: Lookup verified targets 
+                    var verifiedDictionary = this.verifiedTargetDictionaries[cultureKey];
+                    if (verifiedDictionary.TryGetValue(languageKey, out string? verifiedValue))
+                    {
+                        if (string.IsNullOrWhiteSpace(verifiedValue))
+                        {
+                            // Empty translation: There should be no missing translations in 
+                            // the verified files 
+                            throw new Exception("Missing translation in verified file: " + cultureKey); 
+                        }
+
+                        // We have a translation: dont change it
+                        translationExists = true;
+                    }
+                } 
+
+                if (!translationExists)
                 {
                     // Missing translation: Add key and empty string
                     needed.Add(languageKey, string.Empty);
@@ -459,7 +499,6 @@ public sealed partial class TranslatorModel : ModelBase
 
             if (mergedDictionary.Count > 0)
             {
-
                 var currentProject = this.ActiveProject;
                 ResourceFormat resourceFormat = currentProject.Format;
                 string destinationPath = currentProject.TargetFilePath(cultureKey);
